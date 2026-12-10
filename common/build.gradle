@@ -12,4 +12,7 @@ dependencies {
     modImplementation "dev.architectury:architectury:$rootProject.architectury_api_version"
     modImplementation "com.github.ecarrascon.carrasconlib:carrasconlib-common:${rootProject.carrasconlib_version}"
     modCompileOnly "curse.maven:dimensionaldungeons-352222:6009126"
+    // Field Guide 1.27.2
+    // https://modrinth.com/mod/field-guide/version/1.27.2+1.21.1-neoforge
+    modCompileOnly "maven.modrinth:72RRCWM6:QLTl0B0f"
 }

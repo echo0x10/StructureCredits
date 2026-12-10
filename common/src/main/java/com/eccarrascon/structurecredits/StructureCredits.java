@@ -14,6 +14,7 @@ public class StructureCredits {
     public static final String MOD_ID = "structurecredits";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
     public static final boolean DIMD_COMPAT = isModLoaded("dimdungeons");
+    public static final boolean FIELDGUIDE_COMPAT = isModLoaded("fieldguide");
 
     public static void init() {
         if (Platform.getEnv() == EnvType.SERVER) {

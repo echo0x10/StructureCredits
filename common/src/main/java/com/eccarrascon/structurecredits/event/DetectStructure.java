@@ -3,6 +3,7 @@ package com.eccarrascon.structurecredits.event;
 import com.catastrophe573.dimdungeons.dimension.DungeonData;
 import com.catastrophe573.dimdungeons.structure.DungeonRoom;
 import com.catastrophe573.dimdungeons.utils.DungeonUtils;
+import com.evandev.fieldguide.server.progress.FieldGuideProgressManager;
 import com.eccarrascon.structurecredits.StructureCredits;
 import com.eccarrascon.structurecredits.network.StructureCreditsNet;
 import dev.architectury.event.events.common.TickEvent;
@@ -86,6 +87,11 @@ public class DetectStructure implements TickEvent.Player {
                 actualStructure = holder;
                 if (player instanceof ServerPlayer sp) {
                     StructureCreditsNet.sendStructureName(sp, id.toString());
+                    if (StructureCredits.FIELDGUIDE_COMPAT) {
+                        var progress = FieldGuideProgressManager.getInstance().getProgress(sp);
+                        if (progress != null)
+                            progress.unlock(sp, id, null, true);
+                    }
                 }
                 break;
             }
